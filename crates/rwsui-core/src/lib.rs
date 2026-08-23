@@ -1,4 +1,4 @@
-//! rvsui-core — Rust port of the VSIUI GUI foundation.
+//! rwsui-core — Rust port of the VSIUI GUI foundation.
 //!
 //! Subsystem modules are added test-first (red/green TDD); see README.md
 //! for phase tracking.

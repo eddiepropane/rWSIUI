@@ -1,9 +1,9 @@
-# rVSIUI
+# rWSIUI
 
-**Rust (wgpu)-SDL3-ImGui UI** — idiomatic Rust port of [VSIUI](../VSIUI), a stable
+**WGPU-SDL3-ImGui UI** — idiomatic Rust port of [VSIUI](../VSIUI), a stable
 cross-platform GUI foundation.
 
-| Component | C++ original | rVSIUI |
+| Component | C++ original | rWSIUI |
 |-----------|--------------|--------|
 | Language   | C++20        | Rust 2024 (rustc 1.98) |
 | Graphics   | Vulkan 1.4 + ImGui vulkan backend | **wgpu 30.0.1** |
@@ -31,7 +31,7 @@ cross-platform GUI foundation.
 
 ```
 crates/
-├── rvsui-core/          # Foundation library (all subsystems)
+├── rwsui-core/            # Foundation library (all subsystems)
 │   └── src/
 │       ├── app.rs       # Application orchestrator (ordered lifecycle)
 │       ├── renderer.rs  # wgpu surface/device/frame pipeline
@@ -47,7 +47,7 @@ crates/
 │       ├── oneshot.rs   # std-only oneshot channel (Future receiver)
 │       ├── vsync.rs     # Present-mode mapping + pacing math (pure fns)
 │       └── executor.rs  # Tiny block_on for adapter requests/tests
-└── rvsui/               # Binary entry point
+└── rwsui/                 # Binary entry point
 ```
 
 ## Build & run

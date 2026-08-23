@@ -1,6 +1,6 @@
 [workspace]
 resolver = "3"
-members = ["crates/rvsui-core", "crates/rvsui"]
+members = ["crates/rwsui-core", "crates/rwsui"]
 
 [workspace.package]
 version = "0.1.0"
@@ -34,7 +34,7 @@ dear-imgui-sdl3 = { version = "0.17", default-features = false, features = ["mul
 dear-imgui-wgpu = "0.17"
 
 # Internal crates
-rvsui-core = { path = "crates/rvsui-core" }
+rwsui-core = { path = "crates/rwsui-core" }
 
 [profile.dev]
 opt-level = 1

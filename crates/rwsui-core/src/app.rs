@@ -24,7 +24,7 @@ use std::sync::Arc;
 use std::sync::atomic::{AtomicBool, Ordering};
 use std::time::{Duration, Instant};
 
-const WINDOW_TITLE: &str = "rVSIUI";
+const WINDOW_TITLE: &str = "rWSIUI";
 /// Debounce for minimize-to-tray right after restore (C++ parity).
 const RESTORE_DEBOUNCE: Duration = Duration::from_millis(500);
 

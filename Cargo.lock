@@ -782,15 +782,15 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "cf54715a573b99ac80df0bc206da022bcd442c974952c7b9720069370852e21f"
 
 [[package]]
-name = "rvsui"
+name = "rwsui"
 version = "0.1.0"
 dependencies = [
  "anyhow",
- "rvsui-core",
+ "rwsui-core",
 ]
 
 [[package]]
-name = "rvsui-core"
+name = "rwsui-core"
 version = "0.1.0"
 dependencies = [
  "anyhow",

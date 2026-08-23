@@ -112,7 +112,7 @@ mod tests {
         static COUNTER: AtomicU32 = AtomicU32::new(0);
         let n = COUNTER.fetch_add(1, Ordering::Relaxed);
         std::env::temp_dir().join(format!(
-            "rvsui-config-{}-{}-{tag}.json",
+            "rwsui-config-{}-{}-{tag}.json",
             std::process::id(),
             n
         ))

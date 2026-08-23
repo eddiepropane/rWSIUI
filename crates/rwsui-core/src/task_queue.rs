@@ -38,7 +38,7 @@ impl TaskQueue {
     pub fn new() -> Self {
         let (sender, receiver) = mpsc::channel::<Job>();
         let handle = thread::Builder::new()
-            .name("rvsui-task-queue".to_owned())
+            .name("rwsui-task-queue".to_owned())
             .spawn(move || worker_loop(receiver))
             .expect("TaskQueue: failed to spawn worker thread");
         crate::logger::info("TaskQueue: Initializing background worker thread");

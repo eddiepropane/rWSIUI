@@ -1,4 +1,4 @@
-# AGENTS.md — rVSIUI
+# AGENTS.md — rWSIUI
 
 Agentic coding guidelines for the Rust port. For project context see README.md;
 the C++ reference lives in `../VSIUI`.
@@ -13,7 +13,7 @@ the C++ reference lives in `../VSIUI`.
 ## Workflow (red/green TDD)
 
 1. Write failing tests for the new behavior (`#[cfg(test)]` module, bottom of file).
-2. Confirm red (`cargo test -p rvsui-core <module>`).
+2. Confirm red (`cargo test -p rwsui-core <module>`).
 3. Implement minimally; confirm green.
 4. Gates before commit: `cargo fmt`, `cargo clippy --workspace --all-targets`
    (zero warnings), full `cargo test --workspace`.
@@ -35,7 +35,7 @@ the C++ reference lives in `../VSIUI`.
 
 ## Subsystem map (C++ → Rust)
 
-| VSIUI | rVSIUI | Notes |
+| VSIUI | rWSIUI | Notes |
 |---|---|---|
 | application.* | app.rs | Same init/shutdown order; tray via signal flags |
 | vulkan.*      | renderer.rs | wgpu replaces manual swapchain entirely |
@@ -51,7 +51,7 @@ the C++ reference lives in `../VSIUI`.
 
 - `.cargo/config.toml` embeds an rpath to the cargo-built SDL3 and exports
   `CPATH/LIBRARY_PATH/PKG_CONFIG_PATH/CMAKE_PREFIX_PATH` for the user-local
-  XTest dev prefix (`~/.local/rvsui-xtst`). A system `libxtst-dev` + SDL3 makes
+  XTest dev prefix (`~/.local/rwsui-xtst`). A system `libxtst-dev` + SDL3 makes
   both unnecessary.
 - `multi-viewport` features are enabled on dear-imgui-rs/sdl3 so backend-set
   viewport capability bits pass flag validation; viewports stay inactive

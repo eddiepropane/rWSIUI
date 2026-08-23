@@ -73,7 +73,7 @@ impl Renderer {
         .map_err(|_| RenderError::NoAdapter)?;
 
         let (device, queue) = crate::block_on(adapter.request_device(&wgpu::DeviceDescriptor {
-            label: Some("rvsui-device"),
+            label: Some("rwsui-device"),
             required_features: wgpu::Features::empty(),
             required_limits: wgpu::Limits::default(),
             memory_hints: wgpu::MemoryHints::Performance,
@@ -198,12 +198,12 @@ impl Renderer {
         let mut encoder = self
             .device
             .create_command_encoder(&wgpu::CommandEncoderDescriptor {
-                label: Some("rvsui-frame-encoder"),
+                label: Some("rwsui-frame-encoder"),
             });
 
         {
             let mut rpass = encoder.begin_render_pass(&wgpu::RenderPassDescriptor {
-                label: Some("rvsui-frame-pass"),
+                label: Some("rwsui-frame-pass"),
                 color_attachments: &[Some(wgpu::RenderPassColorAttachment {
                     view: &view,
                     resolve_target: None,

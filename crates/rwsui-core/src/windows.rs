@@ -66,7 +66,7 @@ pub fn draw(
         ui.window("About")
             .opened(&mut state.show_about_window)
             .build(|| {
-                ui.text("rVSIUI — wgpu + SDL3 + ImGui Foundation");
+                ui.text("rWSIUI — wgpu + SDL3 + ImGui Foundation");
                 ui.text(format!("SDL3 {version}"));
             });
     }

@@ -1,6 +1,6 @@
 [package]
-name = "rvsui-core"
-description = "Core subsystems for the rVSIUI GUI foundation"
+name = "rwsui-core"
+description = "Core subsystems for the rWSIUI GUI foundation"
 version.workspace = true
 edition.workspace = true
 rust-version.workspace = true
