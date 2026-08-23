@@ -1,0 +1,32 @@
+[package]
+name = "rvsui-core"
+description = "Core subsystems for the rVSIUI GUI foundation"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+
+[dependencies]
+# Serialization (config persistence)
+serde = { workspace = true }
+serde_json = { workspace = true }
+
+# Error handling
+thiserror = { workspace = true }
+anyhow = { workspace = true }
+
+# Logging facade
+log = { workspace = true }
+
+# Windowing / input / audio
+sdl3 = { workspace = true, features = ["build-from-source", "raw-window-handle"] }
+sdl3-sys = { workspace = true }
+
+# Graphics
+wgpu = { workspace = true }
+
+# Dear ImGui
+dear-imgui-rs = { workspace = true }
+dear-imgui-sdl3 = { workspace = true }
+dear-imgui-wgpu = { workspace = true }

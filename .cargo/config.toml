@@ -1,0 +1,13 @@
+# Runtime discovery of the cargo-built SDL3 + local XTest dev headers
+# (no system-wide installs required). Mirrors VSIUI's post-build DLL copy;
+# a system SDL3/libxtst-dev makes both sections moot.
+
+[target.'cfg(all(unix, target_arch = "x86_64"))']
+rustflags = ["-C", "link-arg=-Wl,-rpath,/home/bob/code/gui/rVSIUI/target/debug/build/sdl3-sys-4dab903396aeb2c2/out/lib"]
+
+[env]
+# XTest headers/libs extracted from Ubuntu debs (user-local prefix).
+CPATH = "/home/bob/.local/rvsui-xtst/root/usr/include"
+LIBRARY_PATH = "/home/bob/.local/rvsui-xtst/root/usr/lib/x86_64-linux-gnu"
+PKG_CONFIG_PATH = "/home/bob/.local/rvsui-xtst/root/usr/lib/x86_64-linux-gnu/pkgconfig"
+CMAKE_PREFIX_PATH = "/home/bob/.local/rvsui-xtst/root/usr"

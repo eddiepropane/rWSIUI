@@ -1,0 +1,16 @@
+[package]
+name = "rvsui"
+description = "rVSIUI — Vulkan(wgpu)-SDL3-ImGui UI foundation (Rust port of VSIUI)"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+
+[[bin]]
+name = "rvsui"
+path = "src/main.rs"
+
+[dependencies]
+rvsui-core = { workspace = true }
+anyhow = { workspace = true }
