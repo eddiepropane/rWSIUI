@@ -886,6 +886,7 @@ dependencies = [
  "rpkg-config",
  "sdl3-src",
  "vcpkg",
+ "windows-sys",
 ]
 
 [[package]]

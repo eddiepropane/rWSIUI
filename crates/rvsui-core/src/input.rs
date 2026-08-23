@@ -179,6 +179,9 @@ impl InputManager {
 
 #[cfg(windows)]
 mod windows_hook {
+    // Win32 API names are kept verbatim for FFI parity.
+    #![allow(clippy::upper_case_acronyms)]
+
     use super::*;
     use sdl3::sys::properties::SDL_GetPointerProperty;
     use sdl3::sys::system::{MSG, SDL_SetWindowsMessageHook};
@@ -194,7 +197,7 @@ mod windows_hook {
 
     const WM_INPUT: u32 = 0x00FF;
 
-    extern "system" {
+    unsafe extern "system" {
         fn RegisterRawInputDevices(devices: *const RAWINPUTDEVICE, count: u32, size: u32) -> i32;
         fn GetRawInputData(
             h_raw_input: isize,
@@ -205,6 +208,7 @@ mod windows_hook {
         ) -> u32;
     }
 
+    #[derive(Clone, Copy)]
     #[repr(C)]
     struct RAWINPUTDEVICE {
         usage_page: u16,
@@ -213,6 +217,7 @@ mod windows_hook {
         hwnd_target: isize,
     }
 
+    #[derive(Clone, Copy)]
     #[repr(C)]
     struct RAWINPUTHEADER {
         dw_type: u32,
@@ -221,6 +226,7 @@ mod windows_hook {
         w_param: isize,
     }
 
+    #[derive(Clone, Copy)]
     #[repr(C)]
     struct RAWKEYBOARD {
         make_code: u16,
@@ -251,8 +257,10 @@ mod windows_hook {
     const HID_USAGE_GENERIC_KEYBOARD: u16 = 0x06;
 
     unsafe extern "C" fn message_hook(_userdata: *mut c_void, msg: *mut MSG) -> bool {
-        if (*msg).message == WM_INPUT {
-            handle_raw_input((*msg).lParam as isize);
+        unsafe {
+            if (*msg).message == WM_INPUT {
+                handle_raw_input((*msg).lParam);
+            }
         }
         true // continue normal SDL processing
     }
@@ -265,35 +273,39 @@ mod windows_hook {
         };
 
         let mut size: u32 = 0;
-        GetRawInputData(
-            l_param,
-            RID_INPUT,
-            std::ptr::null_mut(),
-            &mut size,
-            std::mem::size_of::<RAWINPUTHEADER>() as u32,
-        );
+        unsafe {
+            GetRawInputData(
+                l_param,
+                RID_INPUT,
+                std::ptr::null_mut(),
+                &mut size,
+                std::mem::size_of::<RAWINPUTHEADER>() as u32,
+            );
+        }
         if size == 0 || size as usize > 1024 {
             return;
         }
 
         let mut buffer = [0u8; 1024];
-        let got = GetRawInputData(
-            l_param,
-            RID_INPUT,
-            buffer.as_mut_ptr(),
-            &mut size,
-            std::mem::size_of::<RAWINPUTHEADER>() as u32,
-        );
+        let got = unsafe {
+            GetRawInputData(
+                l_param,
+                RID_INPUT,
+                buffer.as_mut_ptr(),
+                &mut size,
+                std::mem::size_of::<RAWINPUTHEADER>() as u32,
+            )
+        };
         if got != size {
             return;
         }
 
-        let raw = &*(buffer.as_ptr().cast::<RAWINPUT>());
+        let raw = unsafe { &*(buffer.as_ptr().cast::<RAWINPUT>()) };
         if raw.header.dw_type != RIM_TYPEKEYBOARD {
             return;
         }
         // Key-down only: break bit clear (C++ `Flags & RI_KEY_BREAK == 0`).
-        let keyboard = raw.data.keyboard;
+        let keyboard = unsafe { raw.data.keyboard };
         if keyboard.flags & RI_KEY_BREAK == 0 {
             SharedBindings::dispatch_key_down(target, keyboard.v_key as i32);
         }

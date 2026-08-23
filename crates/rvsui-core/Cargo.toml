@@ -30,3 +30,8 @@ wgpu = { workspace = true }
 dear-imgui-rs = { workspace = true }
 dear-imgui-sdl3 = { workspace = true }
 dear-imgui-wgpu = { workspace = true }
+
+# On Windows, give sdl3-sys a concrete (non-opaque) Win32 `MSG` layout so the
+# message hook can read `message`/`lParam`.
+[target.'cfg(windows)'.dependencies]
+sdl3-sys = { workspace = true, features = ["use-windows-sys-v0-59"] }
